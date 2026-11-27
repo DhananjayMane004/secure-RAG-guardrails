@@ -32,6 +32,7 @@ export default function DocumentsPage() {
         `Ingested ${res.filename} (${res.chunk_count} chunks, ${res.pii_redacted_chunks} PII-redacted).`
       );
       setFile(null);
+      e.target.reset();
       await loadDocs();
     } catch (err) {
       setStatusMsg(err.message);

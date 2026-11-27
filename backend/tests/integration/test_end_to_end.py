@@ -26,6 +26,11 @@ class _InMemoryVectorStore(BaseVectorStore):
     def add_documents(self, chunks: list[dict]) -> None:
         self._docs.extend(chunks)
 
+    def delete_by_document_id(self, document_id: str) -> None:
+        self._docs = [
+            d for d in self._docs if d["metadata"].get("document_id") != document_id
+        ]
+
     def search(
         self,
         query: str,

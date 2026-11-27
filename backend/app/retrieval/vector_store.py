@@ -25,6 +25,10 @@ class BaseVectorStore(ABC):
     ) -> list[RetrievedChunk]:
         """Return top_k semantically similar chunks."""
 
+    @abstractmethod
+    def delete_by_document_id(self, document_id: str) -> None:
+        """Remove all vectors belonging to document_id."""
+
 
 class ChromaVectorStore(BaseVectorStore):
     """Persistent ChromaDB vector store with metadata filtering."""
@@ -59,17 +63,23 @@ class ChromaVectorStore(BaseVectorStore):
             embeddings=vectors,
         )
 
+    def delete_by_document_id(self, document_id: str) -> None:
+        self._collection.delete(where={"document_id": document_id})
+
     def search(
         self,
         query: str,
         top_k: int = 10,
         access_levels: list[str] | None = None,
     ) -> list[RetrievedChunk]:
+        count = self._collection.count()
+        if count == 0:
+            return []
         query_vec = self._embeddings.embed_query(query)
         where_filter = {"access_level": {"$in": access_levels}} if access_levels else None
         res = self._collection.query(
             query_embeddings=[query_vec],
-            n_results=top_k,
+            n_results=min(top_k, count),
             where=where_filter,
         )
         ids = (res.get("ids") or [[]])[0]
@@ -131,6 +141,33 @@ class FAISSVectorStore(BaseVectorStore):
             }
             for c in chunks
         )
+        faiss.write_index(self._index, str(self._index_path))
+        self._meta_path.write_text(
+            json.dumps(self._records, ensure_ascii=False), encoding="utf-8"
+        )
+
+    def delete_by_document_id(self, document_id: str) -> None:
+        import faiss
+        import numpy as np
+
+        remaining = [
+            rec for rec in self._records
+            if rec.get("metadata", {}).get("document_id") != document_id
+        ]
+        if len(remaining) == len(self._records):
+            return
+        self._records = remaining
+        if not remaining:
+            self._index = None
+            self._index_path.unlink(missing_ok=True)
+            self._meta_path.unlink(missing_ok=True)
+            return
+        vectors = np.array(
+            self._embeddings.embed_documents([r["content"] for r in remaining]),
+            dtype="float32",
+        )
+        self._index = faiss.IndexFlatIP(vectors.shape[1])
+        self._index.add(vectors)
         faiss.write_index(self._index, str(self._index_path))
         self._meta_path.write_text(
             json.dumps(self._records, ensure_ascii=False), encoding="utf-8"

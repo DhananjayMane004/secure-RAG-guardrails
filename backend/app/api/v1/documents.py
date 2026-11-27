@@ -3,8 +3,11 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.api.deps import get_bm25_index, get_vector_store_dep
 from app.db.models import Document
 from app.db.session import get_db
+from app.retrieval.bm25_store import BM25Index
+from app.retrieval.vector_store import BaseVectorStore
 from app.schemas.api import DeleteDocumentResponse, DocumentListResponse, DocumentSummary
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
@@ -35,11 +38,15 @@ def list_documents(
 def delete_document(
     document_id: str,
     db: Session = Depends(get_db),
+    bm25_index: BM25Index = Depends(get_bm25_index),
+    vector_store: BaseVectorStore = Depends(get_vector_store_dep),
 ) -> DeleteDocumentResponse:
-    """Delete an ingested document and its associated chunks."""
+    """Delete an ingested document from PostgreSQL, BM25, and the vector store."""
     doc = db.query(Document).filter(Document.id == document_id).first()
     if doc is None:
         raise HTTPException(status_code=404, detail="Document not found.")
     db.delete(doc)
     db.commit()
+    bm25_index.delete_by_document_id(document_id)
+    vector_store.delete_by_document_id(document_id)
     return DeleteDocumentResponse(deleted=True, document_id=document_id)

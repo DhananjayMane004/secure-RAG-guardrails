@@ -38,6 +38,20 @@ class BM25Index:
         if self.persist_path is not None:
             self.save(self.persist_path)
 
+    def delete_by_document_id(self, document_id: str) -> int:
+        """Remove all chunks belonging to document_id and rebuild index."""
+        before = len(self._records)
+        self._records = [
+            rec for rec in self._records
+            if rec.get("metadata", {}).get("document_id") != document_id
+        ]
+        removed = before - len(self._records)
+        if removed > 0:
+            self._rebuild()
+            if self.persist_path is not None:
+                self.save(self.persist_path)
+        return removed
+
     def _rebuild(self) -> None:
         if not self._records:
             self._bm25 = None
