@@ -7,7 +7,7 @@
 | **Step 1** | Environment, Config & Database Foundation | **Completed** | `backend/requirements.txt`, `backend/app/core/config.py`, `backend/app/db/session.py`, `backend/app/db/models/models.py`, `backend/app/schemas/`, `backend/app/main.py` |
 | **Step 2** | Multi-Format Document Ingestion & Chunking | **Completed** | `backend/app/ingestion/loaders.py`, `pii_prescan.py`, `chunker.py`, `pipeline.py`, `backend/tests/unit/test_ingestion.py` |
 | **Step 3** | Hybrid Indexing & Retrieval (BM25 + Vector Search) | **Completed** | `backend/app/schemas/retrieval.py`, `backend/app/retrieval/{embeddings,bm25_store,vector_store,query_rewriter,reranker,hybrid}.py`, `backend/tests/unit/test_retrieval.py` |
-| **Step 4** | LLM Guardrails Layer | Pending | Prompt injection detection, PII redaction, input/output validation, hallucination check |
+| **Step 4** | LLM Guardrails Layer | **Completed** | `backend/app/schemas/guardrails.py`, `backend/app/guardrails/{prompt_injection,pii_guard,hallucination,audit_logger,service}.py`, `backend/tests/unit/test_guardrails.py` |
 | **Step 5** | LangGraph RAG Orchestration | Pending | Stateful LangGraph workflow & conditional routing |
 | **Step 6** | FastAPI Endpoints & Streaming API | Pending | `/ingest`, `/query`, `/documents`, `/audit/guardrails` |
 | **Step 7** | React Frontend (HTML5 + CSS3 + React) | Pending | Vite + React SPA (Chat, Documents, Guardrails Audit, RAGAS Dashboard) |
