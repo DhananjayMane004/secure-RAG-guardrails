@@ -11,5 +11,5 @@
 | **Step 5** | LangGraph RAG Orchestration | **Completed** | `backend/app/schemas/rag.py`, `backend/app/orchestration/{state,generator,graph}.py`, `backend/tests/unit/test_orchestration.py` |
 | **Step 6** | FastAPI Endpoints & Streaming API | **Completed** | `backend/app/schemas/api.py`, `backend/app/api/deps.py`, `backend/app/api/v1/{ingest,query,documents,audit,router}.py`, `backend/tests/unit/test_api.py` |
 | **Step 7** | React Frontend (HTML5 + CSS3 + React) | **Completed** | `frontend/{package.json,vite.config.js,index.html}`, `frontend/src/{App,main}.jsx`, `frontend/src/pages/*`, `frontend/src/components/*`, `frontend/src/services/api.js`, `frontend/src/styles/global.css` |
-| **Step 8** | RAGAS Evaluation Pipeline | Pending | Context Precision, Context Recall, Faithfulness, Answer Relevancy |
+| **Step 8** | RAGAS Evaluation Pipeline | **Completed** | `backend/app/schemas/evaluation.py`, `backend/app/evaluation/ragas_runner.py`, `backend/app/api/v1/evaluate.py`, `backend/tests/unit/test_evaluation.py` |
 | **Step 9** | Dockerization, Integration Testing & Polish | Pending | Dockerfiles, `docker-compose.yml`, integration test suite |
