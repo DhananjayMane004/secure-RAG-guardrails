@@ -1,0 +1,15 @@
+# Project Progress Tracker
+
+**Project**: Secure Enterprise RAG Platform with LLM Guardrails
+
+| Step | Milestone | Status | Key Deliverables |
+| :--- | :--- | :--- | :--- |
+| **Step 1** | Environment, Config & Database Foundation | **Completed** | `backend/requirements.txt`, `backend/app/core/config.py`, `backend/app/db/session.py`, `backend/app/db/models/models.py`, `backend/app/schemas/`, `backend/app/main.py` |
+| **Step 2** | Multi-Format Document Ingestion & Chunking | **Completed** | `backend/app/ingestion/loaders.py`, `pii_prescan.py`, `chunker.py`, `pipeline.py`, `backend/tests/unit/test_ingestion.py` |
+| **Step 3** | Hybrid Indexing & Retrieval (BM25 + Vector Search) | **Completed** | `backend/app/schemas/retrieval.py`, `backend/app/retrieval/{embeddings,bm25_store,vector_store,query_rewriter,reranker,hybrid}.py`, `backend/tests/unit/test_retrieval.py` |
+| **Step 4** | LLM Guardrails Layer | Pending | Prompt injection detection, PII redaction, input/output validation, hallucination check |
+| **Step 5** | LangGraph RAG Orchestration | Pending | Stateful LangGraph workflow & conditional routing |
+| **Step 6** | FastAPI Endpoints & Streaming API | Pending | `/ingest`, `/query`, `/documents`, `/audit/guardrails` |
+| **Step 7** | React Frontend (HTML5 + CSS3 + React) | Pending | Vite + React SPA (Chat, Documents, Guardrails Audit, RAGAS Dashboard) |
+| **Step 8** | RAGAS Evaluation Pipeline | Pending | Context Precision, Context Recall, Faithfulness, Answer Relevancy |
+| **Step 9** | Dockerization, Integration Testing & Polish | Pending | Dockerfiles, `docker-compose.yml`, integration test suite |
