@@ -6,12 +6,13 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.router import api_router
 from app.core.config import get_settings
+from app.db.session import init_db
 from app.schemas.common import HealthResponse
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    """Ensure required data directories exist on startup."""
+    """Ensure required data directories and database tables exist on startup."""
     settings = get_settings()
     for directory in (
         settings.RAW_DATA_DIR,
@@ -20,6 +21,8 @@ async def lifespan(_: FastAPI):
         settings.FAISS_INDEX_DIR,
     ):
         directory.mkdir(parents=True, exist_ok=True)
+    if settings.APP_ENV != "test":
+        init_db()
     yield
 
 
