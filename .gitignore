@@ -1,0 +1,58 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+secrets/
+credentials.json
+*service-account*.json
+
+# Python dependencies, caches, and testing
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend (React / Vite / Node)
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# RAG data, vector indexes, and model caches (keep .gitkeep)
+data/raw/*
+data/processed/*
+data/indexes/*
+!data/**/.gitkeep
+*.faiss
+*.pkl
+chroma_db/
+.cache/
+huggingface/
+models/
+
+# Logs and local database/Docker volumes
+*.log
+logs/
+pgdata/
+docker/volumes/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
